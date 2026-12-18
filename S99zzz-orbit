@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd /data/opt/alice-panel
+pid=/tmp/orbit.pid
+alive() {
+ [ -s "$pid" ] && [ "/proc/$(cat "$pid")/exe" -ef ./panel ]
+}
+case "$1" in
+ start)
+  if alive; then exit 0; fi
+  umask 077
+  GOMEMLIMIT=22MiB GOMAXPROCS=2 nohup ./panel >/tmp/orbit.log 2>&1 </dev/null &
+  echo $! > "$pid";;
+ stop)
+  if alive; then kill "$(cat "$pid")"; fi
+  rm -f "$pid";;
+ restart) "$0" stop; sleep 1; "$0" start;;
+ *) exit 2;;
+esac

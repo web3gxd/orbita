@@ -1,0 +1,17 @@
+package bridge
+
+import (
+ "context"
+ "encoding/json"
+ "os"
+ "github.com/web3gxd/orbita/voice"
+)
+
+type AirReadings struct{ Key string }
+func (a AirReadings) Handle(ctx context.Context,text string)(string,error){
+ var r voice.Reader
+ raw,err:=os.ReadFile("/data/opt/alice-panel/readings.json")
+ if err!=nil||json.Unmarshal(raw,&r)!=nil{return "Настройки датчиков недоступны.",nil}
+ r.Key=a.Key
+ return r.Answer(ctx,text),nil
+}

@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Орбита",
+        "description": "HTTPS-адрес панели, SHA-256 сертификата и отдельный ключ интеграции.",
+        "data": {
+          "url": "Адрес панели",
+          "fingerprint": "SHA-256",
+          "token": "Ключ Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Проверь адрес, ключ и сертификат."
+    },
+    "abort": {
+      "already_configured": "Эта панель уже подключена."
+    }
+  }
+}

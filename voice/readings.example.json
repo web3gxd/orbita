@@ -1,0 +1,18 @@
+{
+  "HA": "http://homeassistant.local:8123",
+  "Groups": [
+    {
+      "Match": "посудомо(й|е)",
+      "Label": "Посудомойка",
+      "Readings": [
+        {"ID": "sensor.dishwasher_state", "Values": {"running": "Моет посуду", "idle": "Ожидает запуска"}},
+        {"ID": "sensor.dishwasher_finish", "Label": "Осталось", "Unit": " мин.", "Format": "until", "WhenID": "sensor.dishwasher_state", "When": "^running$"}
+      ]
+    },
+    {
+      "Match": "температур.*телевизор",
+      "Label": "У телевизора",
+      "Readings": [{"ID": "sensor.tv_room_temperature", "Label": "Температура", "Unit": " °C"}]
+    }
+  ]
+}

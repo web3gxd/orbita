@@ -1,0 +1,13 @@
+{
+  "domain": "orbita",
+  "name": "Орбита",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/web3gxd/orbita",
+  "codeowners": [
+    "@web3gxd"
+  ],
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "requirements": []
+}

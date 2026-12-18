@@ -1,0 +1,110 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101317"><title>Орбита · Станция</title><link rel="icon" href="/assets/planet.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101317;color:#f5f6f7;font:15px/1.45 "Segoe UI",Roboto,sans-serif;--mint:#9aefce;--dim:#a1aab2;--line:#30353b;--panel:#1a1e23;--gold:#ffbf78;color-scheme:dark}button,select,input{font:inherit;color:inherit;border:0;border-radius:13px;background:#2b3037;padding:12px 16px;cursor:pointer;min-height:44px}button:hover,select:hover{filter:brightness(1.17)}button:active{transform:scale(.98)}button:disabled,select:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}input{cursor:text}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,39px);line-height:1.13;letter-spacing:-1.4px;font-weight:650}h2{font-size:19px;letter-spacing:-.4px;font-weight:600}small,.dim{font-size:13px;color:var(--dim)}.row,.brand,nav,.top,.line,.tabs{display:flex;align-items:center;gap:12px}.row,.top,.line{justify-content:space-between}.brand{font-size:21px;letter-spacing:-.5px;font-weight:650}.logo{width:42px;height:42px;background:center/contain no-repeat url(/assets/planet.webp);border-radius:50%}
+main{width:min(1110px,93%);margin:auto;padding:26px 0 55px}.top{margin-bottom:26px}.tabs{gap:4px;padding:4px;background:#1a1e23;border-radius:16px}.tabs button,.ghost{background:transparent;color:var(--dim);font-size:14px;min-height:38px;padding:9px 16px}.tabs .sel{background:#32383e;color:white}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.card{padding:24px;border:1px solid #ffffff0b;background:var(--panel);border-radius:24px;min-width:0}.full{grid-column:1/-1}.primary{background:var(--mint);color:#112920;font-weight:650}.hero{position:relative;overflow:hidden;padding:32px;background:radial-gradient(ellipse at 82% 55%,#30505166,transparent 52%),#191f23;min-height:275px;display:flex;align-items:center}.hero .copy{position:relative;z-index:2;width:56%}.online{color:var(--mint);font-size:13px;display:flex;gap:8px;align-items:center}.online:before{content:"";height:7px;width:7px;border-radius:50%;background:currentColor;box-shadow:0 0 13px currentColor}.bad{color:var(--gold)!important}.hero h1{margin:14px 0 6px}.hero p{color:#b4bdc4;margin-bottom:24px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px}.wave{display:flex;align-items:center;gap:3px;height:20px}.wave i{border-radius:5px;width:3px;background:currentColor;height:8px}.wave i:nth-child(2){height:18px}.wave i:nth-child(3){height:13px}.live .wave i{animation:w .85s infinite alternate}.live .wave i:nth-child(even){animation-delay:-.4s}@keyframes w{to{transform:scaleY(.5)}}
+.scene{position:absolute;width:43%;right:2%;top:0;bottom:0;display:grid;place-items:center;pointer-events:none}.scene img{position:absolute;height:114%;width:100%;object-fit:contain;filter:drop-shadow(0 18px 12px #0007)}
+.line{padding:15px 0;border-bottom:1px solid var(--line);min-height:65px}.line:last-child{border:0;padding-bottom:0}.line b{display:block;font-weight:550}.pill{font-size:12px;letter-spacing:.3px;color:var(--mint)}.dot{width:10px;height:10px;background:var(--mint);border-radius:100%}.switch{min-height:0;padding:4px;width:48px;height:28px;border-radius:20px;flex:none}.switch:after{content:"";display:block;width:20px;height:20px;background:#f8f8fa;border-radius:100%;transition:.2s}.switch[aria-checked=true]{background:var(--mint)}.switch[aria-checked=true]:after{background:#16291f;transform:translateX(20px)}select{font-size:14px;padding:10px;max-width:60%}.swatches{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.swatches button{width:36px;height:36px;min-height:0;padding:0;border-radius:100%;border:4px solid var(--panel);background:var(--c)}.swatches .chosen{outline:2px solid white}.air{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;gap:8px}.air strong,.big{font-size:clamp(23px,3vw,31px);display:block;font-weight:550;letter-spacing:-1px;font-variant-numeric:tabular-nums}.air span{font-size:13px;color:var(--dim)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stats svg{width:100%;height:72px;margin-top:8px;display:block}.note{font-size:13px;color:var(--dim);margin-top:16px}.mini{padding:6px 12px;font-size:13px;min-height:38px}.events .line{min-height:45px;padding:10px 0}.events time{color:var(--dim);font:13px monospace}.wide{width:100%}.center{width:min(385px,91vw);margin:12vh auto}.center input{width:100%;margin:24px 0 12px;letter-spacing:5px;font-size:22px;text-align:center}.center .brand{margin-bottom:40px}.center h1{font-size:30px;margin-bottom:10px}#toast{position:fixed;bottom:25px;z-index:6;left:50%;transform:translateX(-50%);background:#e2ede9;color:#13241e;border-radius:18px;padding:14px 20px;width:max-content;max-width:90%;box-shadow:0 7px 40px #0007}dialog{border:none;background:var(--panel);color:white;border-radius:22px;width:min(420px,90%);padding:24px}dialog::backdrop{background:#0009}dialog p{margin:18px 0}.muted{opacity:.68}#footer{margin-top:20px} [hidden]{display:none!important}
+@media(max-width:770px){main{width:94%;padding:16px 0 36px}.grid{grid-template-columns:1fr;gap:12px}.top{flex-wrap:wrap;margin:0 3px 15px}.tabs{order:3;width:100%}.tabs button{flex:1;padding:9px 4px}.card{padding:18px;border-radius:20px}.hero{align-items:flex-start;min-height:218px}.hero .copy{width:100%}.hero h1{font-size:clamp(20px,6.45vw,27px)}.hero p{width:54%;font-size:13px;margin-bottom:20px;min-height:36px}.scene{width:43%;right:0;top:3%;height:65%}.box{width:83%}.clock{font-size:5vw}.actions button{font-size:clamp(11px,3.2vw,14px);flex:1;padding:12px 5px}.actions button:first-child{flex:1.45}.swatches{gap:6px}.stats{gap:6px}.stats .card{padding:12px 9px;border-radius:16px}.stats svg{height:42px}.stats small,.air span{font-size:12px}.air{margin:15px 0}.big{font-size:22px}.line{font-size:14px}.hero .online{font-size:12px}select{font-size:13px}.swatches button{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><body>
+<form class="center card" id="login" hidden><div class="brand"><i class="logo"></i>Орбита</div><h1>Станция</h1><p class="dim">Введи десятизначный код панели.</p><input aria-label="Код панели" id="pin" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" type="password" required autocomplete="current-password"><button class="primary wide">Войти</button><p class="note" id="err" role="alert"></p></form>
+<main id="app" hidden>
+<header class="top"><div class="brand"><i class="logo"></i>Орбита</div><nav class="tabs"><button class="sel" data-page="home">Станция</button><button data-page="voice">Ассистенты</button><button data-page="sys">Система</button></nav><button class="ghost" id="logout">Выйти ↗</button></header>
+<div class="grid">
+<section class="hero card full" data-show="home voice"><div class="copy"><div id="online" class="online">На связи</div><h1 id="stationName">Станция</h1><p id="phase"></p><div class="actions"><button id="talk" class="primary"><span class="wave"><i></i><i></i><i></i><i></i></span><span id="talkText">Открыть GPT</span></button><button data-act="new">Новый чат</button><button data-act="previous">Предыдущий</button></div></div><div class="scene" aria-hidden="true"><img src="/assets/mini.webp" alt=""></div></section>
+<section class="card" data-show="home voice"><div class="row"><h2>Голос и подсветка</h2><span class="pill" id="gpt"></span></div>
+<label class="line"><span>Голос ChatGPT</span><select id="voice" data-act="voice"></select></label>
+<div class="row" style="margin-top:16px"><span>Кольцо во время ответа</span><small id="color"></small></div><div class="swatches" id="swatches"></div>
+<label class="line"><span><span id="effectHint">Эффект</span></span><select id="effect"><option value="">Постоянный</option><option value="pulse-">Пульсация</option></select></label>
+<p class="note">«Алиса, открой чат» для разговора с GPT.<br>«Алиса, закрой чат» для возврата к Алисе.</p></section>
+<section class="card" data-show="home voice"><div class="row"><h2>Маршрутизация</h2><span class="pill" id="bridge"></span></div>
+<label class="line">Основная модель<select id="model" data-act="model"></select></label>
+<div class="line"><div><b>Поиск в интернете</b><small id="searchInfo"></small></div><button class="switch" id="web" role="switch" aria-label="Поиск в интернете" data-act="web"></button></div>
+<div class="line"><div><b>Резервная модель</b><small>Если основная недоступна</small></div><span id="fallback"></span></div>
+<div class="line"><div><b>Музыка и таймеры</b><small>Штатные команды колонки</small></div><span>Яндекс</span></div></section>
+<section class="card" data-show="home"><div class="row"><h2>Воздух дома</h2><small>Home Assistant</small></div><div class="air"><div><strong id="temp"></strong><span>Температура</span></div><div><strong id="humid"></strong><span>Влажность</span></div><div><strong id="dust"></strong><span>PM2.5 · мкг/м³</span></div></div><p class="note" id="sensor"></p></section>
+<section class="card" data-show="home sys"><div class="row"><h2>Маршруты ответов</h2><small>местное время</small></div><div class="events" id="events"></div></section>
+<section class="full stats" data-show="home sys" id="metrics"></section>
+<section class="card" data-show="voice sys"><h2>Модули</h2><div class="line"><div><b>Клиент GPT</b><small id="clientState"></small></div><button class="mini" id="start" data-act="client">Запустить</button></div>
+<div class="line"><div><b>Автозапуск ChatGPT</b><small>При включении станции</small></div><button id="boot" class="switch" role="switch" aria-label="Автозапуск GPT" data-act="boot"></button></div>
+<div class="line"><div><b>Quasar Bridge</b><small>Перезапуск прервёт текущий ответ</small></div><button data-act="restart" class="mini">Перезапуск</button></div>
+<div class="line">Вход в ChatGPT<span id="auth"></span></div><div class="line">Сеансы GPT с запуска<span id="calls"></span></div>
+</section>
+<section class="card" data-show="sys"><h2>Состояние станции</h2><div class="line">Время работы<span id="uptime"></span></div><div class="line">Сигнал Wi-Fi<span id="wifi"></span></div><div class="line">Свободно в /data<span id="space"></span></div><div class="line">Автозапуск обновлений<span id="ota"></span></div><small id="fw" style="overflow-wrap:anywhere;display:block;margin-top:12px"></small></section>
+</div><div class="row" id="footer"><small>Орбита · локальная панель</small><small id="updated"></small></div>
+</main><dialog id="dialog"><h2>Подтверждение</h2><p id="confirmText"></p><div class="row"><button id="cancel">Отмена</button><button class="primary" id="agree">Применить</button></div></dialog><div id="toast" hidden role="status"></div><script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v, all=s=>[...document.querySelectorAll(s)]
+let st={},busy=false,reading=false,online=false,timer,tab='home'
+const colors={rainbow:['Радуга','conic-gradient(#67e6ab,#7accff,#ad91ff,#ffc688,#67e6ab)'],blue:['Синий','#60acff'],green:['Зелёный','#6fe5a9'],purple:['Фиолетовый','#b99bff'],red:['Красный','#ff7e7e'],white:['Белый','#eef3ff'],off:['Выкл.','#444a52']}
+for(let v of 'breeze cove ember fathom glimmer juniper maple orbit vale'.split(' '))$('voice').add(new Option(v[0].toUpperCase()+v.slice(1),v))
+for(let [id,[name,c]] of Object.entries(colors)){
+ let el=document.createElement('button');el.style.setProperty('--c',c);el.dataset.color=id;el.title=name;el.setAttribute('aria-label',name);if(id==='off')el.textContent='×';el.onclick=()=>act('led',(['rainbow','off'].includes(id)?'':$('effect').value)+id);$('swatches').append(el)
+}
+function page(key){tab=key;all('[data-page]').forEach(x=>x.classList.toggle('sel',x.dataset.page===key));all('[data-show]').forEach(x=>x.hidden=!x.dataset.show.split(' ').includes(key));renderEvents()}
+all('[data-page]').forEach(x=>x.onclick=()=>page(x.dataset.page))
+function show(msg){clearTimeout(timer);put('toast',msg);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,4200)}
+function login(){online=false;$('app').hidden=true;$('login').hidden=false}
+async function api(path,a='',v=''){
+ let r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,v}),signal:AbortSignal.timeout(18000)})
+ if(r.status===401){login();throw Error('Проверь код входа')}
+ if(r.status===429)throw Error('Повтори через минуту')
+ if(!r.ok)throw Error('Команда не выполнена. Проверь состояние модуля.')
+ return r.json()
+}
+$('login').onsubmit=async e=>{e.preventDefault();try{await api('login','',$('pin').value);$('pin').value='';put('err','');refresh()}catch(e){put('err',e.message)}}
+$('logout').onclick=async()=>{await api('logout');login()}
+function ask(msg){return new Promise(done=>{put('confirmText',msg);let d=$('dialog');d.returnValue='';d.onclose=()=>done(d.returnValue==='ok');$('cancel').onclick=()=>d.close();$('agree').onclick=()=>d.close('ok');d.showModal()})}
+async function act(a,v=''){
+ if(busy||!online)return
+ busy=true;lock()
+ try{
+ if(['web','model','restart'].includes(a)&&!await ask('Bridge на несколько секунд перезапустится. '+('Продолжить?')))return
+ if(a==='boot'&&v==='off'&&!await ask('После перезагрузки клиент GPT не запустится. Панель останется доступна.'))return
+ await api('action',a,v)
+ show(({voice:'Голос изменится со следующего разговора',client:'Запускаю клиент GPT…',led:'Подсветка сохранена',open:'Открываю ChatGPT…',close:'Возвращаю Алису…',new:'Открываю новый чат…',previous:'Возвращаю предыдущий чат…'})[a]||'Готово')
+ }catch(e){show(e.message)}finally{busy=false;render(st);await refresh()}
+}
+$('talk').onclick=()=>act(st.phase==='idle'?'open':'close')
+$('effect').onchange=()=>act('led',$('effect').value+st.led.replace('pulse-',''))
+all('[data-act]').forEach(x=>{let a=x.dataset.act;if(x.tagName==='SELECT')x.onchange=()=>act(a,x.value);else x.onclick=()=>act(a,a==='client'?'start':x.classList.contains('switch')?(x.getAttribute('aria-checked')==='true'?'off':'on'):'')})
+function lock(){
+ all('[data-act],#talk,#effect,[data-color]').forEach(x=>{let a=x.dataset.act;x.disabled=busy||!online||(['model','web','restart'].includes(a)&&!['idle','stopped'].includes(st.phase))||(a==='web'&&!st.supportsWeb)||(!st.connected&&(!a||['new','previous','voice'].includes(a)))||(x.id==='effect'&&['rainbow','off'].includes(st.led))})
+}
+function time(d,sec=false){return d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:sec?'2-digit':undefined})}
+function renderEvents(){
+ let el=$('events');el.replaceChildren()
+ for(let e of (st.events||[]).slice(tab==='home'?-3:-8).reverse()){
+ let row=document.createElement('div');row.className='line';let a=document.createElement('span'),b=document.createElement('time');a.textContent=e.name+(e.web?' · поиск ×'+e.web:'');b.textContent=time(new Date(e.at*1000),true);row.append(a,b);el.append(row)}
+ if(!el.children.length)el.textContent='Пока нет ответов Bridge'
+}
+function charts(h){
+ $('metrics').innerHTML=['Процессор','Память','Чип'].map((name,i)=>{
+ let c=['#97ebcc','#90bafa','#f6bd81'][i],pts=h.map((x,k)=>((60-h.length+k)*5)+' '+(78-Math.min(100,x[i])*.74)).join(' ')
+ let val=h.length?h.at(-1)[i]+(i===2?' °C':'%'):'—'
+ return '<div class="card"><small>'+name+'</small><div class="big">'+val+'</div><svg viewBox="0 0 295 80" preserveAspectRatio="none"><path d="M0 25H295M0 52H295M0 78H295" stroke="#333a42"/><polyline fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+pts+'"/></svg></div>'
+ }).join('')
+}
+function render(s){
+ let live=s.phase==='active',ds=s.supportsWeb
+ $('online').classList.toggle('bad',!online);put('online',online?'На связи · Wi-Fi':'Связь потеряна')
+ $('talk').classList.toggle('live',live);put('talkText',!s.connected?'GPT недоступен':s.phase==='idle'?'Открыть GPT':'Закрыть GPT')
+ put('phase',!s.connected?'Клиент GPT отключён':({idle:'Алиса ждёт команду',active:'ChatGPT слушает',connecting:'Подключаю ChatGPT…',opening:'Открываю чат…'})[s.phase]||'Переключение…')
+ $('start').hidden=s.phase!=='stopped';put('clientState',s.connected?'Работает':s.phase==='stopped'?'Остановлен':'Подключается');put('bridge',s.bridge?'Bridge онлайн':'Нет связи');put('gpt',s.connected?'Alisa Voice':'Отключён')
+ put('stationName',s.name);let choices=Object.entries(s.models||{})
+ if ($('model').dataset.cfg!==JSON.stringify(choices)){$('model').replaceChildren(...choices.map(([v,n])=>new Option(n,v)));$('model').dataset.cfg=JSON.stringify(choices)}
+ $('model').closest('section').hidden=!choices.length||tab==='sys';$('model').closest('section').dataset.show=choices.length?'home voice':''
+ document.querySelector('[data-act=restart]').closest('.line').hidden=!choices.length
+ $('voice').value=s.voice||'';$('model').value=s.model||'';put('auth',s.login?'Выполнен':'Требуется вход');put('calls',s.calls??'—')
+ put('fallback',s.fallback||'Выкл.');put('searchInfo',s.searchLabel||'Недоступен с этой моделью')
+ $('web').setAttribute('aria-checked',!!(ds&&s.web));$('boot').setAttribute('aria-checked',!!s.boot)
+ let led=(s.led||'off').replace('pulse-','');$('effect').value=s.led?.startsWith('pulse-')?'pulse-':''
+ put('effectHint',['rainbow','off'].includes(led)?'Эффект · выбери один цвет':'Эффект');put('color',colors[led]?.[0]||led);
+ all('[data-color]').forEach(x=>{x.classList.toggle('chosen',x.dataset.color===led);x.setAttribute('aria-pressed',x.dataset.color===led)})
+ let air=s.air||{};for(let [id,k,u] of [['temp','temperature','°'],['humid','humidity','%'],['dust','pm25','']])put(id,air[k]==null?'—':air[k].toLocaleString('ru-RU')+u)
+ put('sensor',Object.keys(air).length?'Датчики HA · только показания':'Нет показаний датчиков')
+ put('uptime',Math.floor(s.uptime/3600)+' ч '+Math.floor(s.uptime/60)%60+' мин');put('wifi',s.signal?s.signal+' дБм':'—');put('space',s.free+' из '+s.disk+' МБ');put('ota',s.otaBlocked?'Отключён':'Проверить');put('fw','Прошивка '+s.firmware)
+ put('updated',time(new Date(),true)+'');charts(s.history||[]);renderEvents();lock()
+}
+async function refresh(){if(busy||reading)return;reading=true;try{let s=await api('state');if(busy)return;st=s;online=true;$('login').hidden=true;$('app').hidden=false;render(s)}catch(e){online=false;lock();put('online','Связь потеряна');$('online').classList.add('bad');put('updated','Нет связи')}finally{reading=false}}
+page(tab);refresh();setInterval(()=>{if(!document.hidden&&$('login').hidden)refresh()},5000);document.onvisibilitychange=()=>{if(!document.hidden&&$('login').hidden)refresh()}
+</script></body></html>
